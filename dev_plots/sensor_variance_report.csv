@@ -1,0 +1,85 @@
+subset,sensor,kept,reason,max_within_condition_std,max_within_condition_cv,max_distinct_values
+FD001,T2_fan_inlet_temp,False,constant within every operating condition,0.0,0.0,1
+FD001,T24_LPC_outlet_temp,True,varies within operating condition,0.500041150935706,0.0007780550578593523,310
+FD001,T30_HPC_outlet_temp,True,varies within operating condition,6.131000927188724,0.003854707206365403,3012
+FD001,T50_LPT_outlet_temp,True,varies within operating condition,9.000386644877732,0.006388083501054418,4051
+FD001,P2_fan_inlet_pressure,False,constant within every operating condition,0.0,0.0,1
+FD001,P15_bypass_duct_pressure,False,quantised: at most 2 distinct values within a condition (< 5),0.0013889512497317212,6.42741276407577e-05,2
+FD001,P30_HPC_outlet_pressure,True,varies within operating condition,0.8850708068616083,0.0015994261843074453,513
+FD001,Nf_fan_speed,True,varies within operating condition,0.07098375851008372,2.9723988960545018e-05,53
+FD001,Nc_core_speed,True,varies within operating condition,22.082344331739076,0.002435935195133836,6403
+FD001,epr_engine_pressure_ratio,False,constant within every operating condition,0.0,0.0,1
+FD001,Ps30_HPC_static_pressure,True,varies within operating condition,0.2670809255982692,0.005617887317861816,159
+FD001,phi_fuel_flow_ratio,True,varies within operating condition,0.7375355171107417,0.0014144926426263213,427
+FD001,NRf_corrected_fan_speed,True,varies within operating condition,0.07191717269463602,3.011485639830722e-05,56
+FD001,NRc_corrected_core_speed,True,varies within operating condition,19.07571365208992,0.0023423738788486497,6078
+FD001,BPR_bypass_ratio,True,varies within operating condition,0.03750412899233143,0.0044424878283050445,1918
+FD001,farB_burner_fuel_air_ratio,False,constant within every operating condition,0.0,0.0,1
+FD001,htBleed_bleed_enthalpy,True,varies within operating condition,1.5487254893083768,0.003938666142598645,13
+FD001,Nf_dmd_demanded_fan_speed,False,constant within every operating condition,0.0,0.0,1
+FD001,PCNfR_dmd_demanded_corrected_fan_speed,False,constant within every operating condition,0.0,0.0,1
+FD001,W31_HPT_coolant_bleed,True,varies within operating condition,0.18074204736330593,0.0046563475647469635,120
+FD001,W32_LPT_coolant_bleed,True,varies within operating condition,0.10824825121269126,0.004647901273778594,4745
+FD002,T2_fan_inlet_temp,False,constant within every operating condition,0.0,0.0,1
+FD002,T24_LPC_outlet_temp,True,varies within operating condition,0.4958740928629864,0.0007906837634819378,288
+FD002,T30_HPC_outlet_temp,True,varies within operating condition,6.021977838923245,0.004181735097956378,2596
+FD002,T50_LPT_outlet_temp,True,varies within operating condition,8.9362020853398,0.006771352602869444,3280
+FD002,P2_fan_inlet_pressure,False,constant within every operating condition,0.0,0.0,1
+FD002,P15_bypass_duct_pressure,False,quantised: at most 3 distinct values within a condition (< 5),0.004928994734007536,0.0008623395750139836,3
+FD002,P30_HPC_outlet_pressure,True,varies within operating condition,0.8679518693760265,0.0031674792363644445,464
+FD002,Nf_fan_speed,True,varies within operating condition,0.2997172417621973,0.00013692736514180247,257
+FD002,Nc_core_speed,True,varies within operating condition,19.211393120527042,0.002163061306059339,4890
+FD002,epr_engine_pressure_ratio,False,quantised: at most 2 distinct values within a condition (< 5),0.004188368879083113,0.003886284652345227,2
+FD002,Ps30_HPC_static_pressure,True,varies within operating condition,0.2639212238507669,0.005665272639283185,151
+FD002,phi_fuel_flow_ratio,True,varies within operating condition,0.7346482833857542,0.002609428393947471,399
+FD002,NRf_corrected_fan_speed,True,varies within operating condition,0.3233021360539091,0.00013676248267727618,275
+FD002,NRc_corrected_core_speed,True,varies within operating condition,16.540619308404636,0.002036938310718993,4775
+FD002,BPR_bypass_ratio,True,varies within operating condition,0.04320802212085632,0.004406674845232221,1869
+FD002,farB_burner_fuel_air_ratio,False,quantised: at most 2 distinct values within a condition (< 5),0.004102891562471047,0.18529629265118908,2
+FD002,htBleed_bleed_enthalpy,True,varies within operating condition,1.521270647246391,0.004254952218928791,12
+FD002,Nf_dmd_demanded_fan_speed,False,constant within every operating condition,0.0,0.0,1
+FD002,PCNfR_dmd_demanded_corrected_fan_speed,False,constant within every operating condition,0.0,0.0,1
+FD002,W31_HPT_coolant_bleed,True,varies within operating condition,0.17751939854465076,0.010193929476632568,110
+FD002,W32_LPT_coolant_bleed,True,varies within operating condition,0.10551891605181479,0.0101414273600662,3562
+FD003,T2_fan_inlet_temp,False,constant within every operating condition,0.0,0.0,1
+FD003,T24_LPC_outlet_temp,True,varies within operating condition,0.5230205587924915,0.0008140931771194675,334
+FD003,T30_HPC_outlet_temp,True,varies within operating condition,6.810280302202157,0.004288375799341519,3358
+FD003,T50_LPT_outlet_temp,True,varies within operating condition,9.772980647833318,0.0069584770137663425,4383
+FD003,P2_fan_inlet_pressure,False,constant within every operating condition,0.0,0.0,1
+FD003,P15_bypass_duct_pressure,True,varies within operating condition,0.018115633620853274,0.0008388482580773288,17
+FD003,P30_HPC_outlet_pressure,True,varies within operating condition,3.4372733480283064,0.006191680965250148,1854
+FD003,Nf_fan_speed,True,varies within operating condition,0.15828172676358296,6.628014410117741e-05,161
+FD003,Nc_core_speed,True,varies within operating condition,19.97989017285513,0.002204285736763171,7114
+FD003,epr_engine_pressure_ratio,False,quantised: at most 4 distinct values within a condition (< 5),0.003484778553023068,0.0026780613288295797,4
+FD003,Ps30_HPC_static_pressure,True,varies within operating condition,0.30006809190067424,0.006328453432170741,170
+FD003,phi_fuel_flow_ratio,True,varies within operating condition,3.2552481330478087,0.006223578439006686,1772
+FD003,NRf_corrected_fan_speed,True,varies within operating condition,0.1581174716228243,6.621136014608457e-05,163
+FD003,NRc_corrected_core_speed,True,varies within operating condition,16.50378385816575,0.0020264455623043745,6320
+FD003,BPR_bypass_ratio,True,varies within operating condition,0.06051038972569826,0.007206898864042099,3122
+FD003,farB_burner_fuel_air_ratio,False,constant within every operating condition,0.0,0.0,1
+FD003,htBleed_bleed_enthalpy,True,varies within operating condition,1.7614228785299062,0.004486940875591999,12
+FD003,Nf_dmd_demanded_fan_speed,False,constant within every operating condition,0.0,0.0,1
+FD003,PCNfR_dmd_demanded_corrected_fan_speed,False,constant within every operating condition,0.0,0.0,1
+FD003,W31_HPT_coolant_bleed,True,varies within operating condition,0.2488596608813658,0.006382890605581218,165
+FD003,W32_LPT_coolant_bleed,True,varies within operating condition,0.1492307695022239,0.006379285092205571,6440
+FD004,T2_fan_inlet_temp,False,constant within every operating condition,0.0,0.0,1
+FD004,T24_LPC_outlet_temp,True,varies within operating condition,0.5171297455682439,0.0008735679932731881,308
+FD004,T30_HPC_outlet_temp,True,varies within operating condition,6.706668427704326,0.004876780565449059,3032
+FD004,T50_LPT_outlet_temp,True,varies within operating condition,9.731372996258838,0.008020642020067826,3844
+FD004,P2_fan_inlet_pressure,False,constant within every operating condition,0.0,0.0,1
+FD004,P15_bypass_duct_pressure,True,varies within operating condition,0.02312430793243766,0.001875175706162048,12
+FD004,P30_HPC_outlet_pressure,True,varies within operating condition,3.467970505848304,0.007455823107265379,1533
+FD004,Nf_fan_speed,True,varies within operating condition,0.2559635531260288,0.00011514117667839763,237
+FD004,Nc_core_speed,True,varies within operating condition,19.270015455437687,0.002225103159600454,5765
+FD004,epr_engine_pressure_ratio,True,varies within operating condition,0.007002121919495539,0.0068479050515912404,6
+FD004,Ps30_HPC_static_pressure,True,varies within operating condition,0.2956567346925043,0.006845104130320996,164
+FD004,phi_fuel_flow_ratio,True,varies within operating condition,3.279538392305275,0.007305533327460037,1460
+FD004,NRf_corrected_fan_speed,True,varies within operating condition,0.275046670729328,0.00011517200045817578,255
+FD004,NRc_corrected_core_speed,True,varies within operating condition,16.795231407675537,0.0020758667385862477,5441
+FD004,BPR_bypass_ratio,True,varies within operating condition,0.07285262679483105,0.007733418859889647,3266
+FD004,farB_burner_fuel_air_ratio,False,quantised: at most 2 distinct values within a condition (< 5),0.003674648878159933,0.17004954416570098,2
+FD004,htBleed_bleed_enthalpy,True,varies within operating condition,1.7249125670866887,0.005025502572421353,13
+FD004,Nf_dmd_demanded_fan_speed,False,constant within every operating condition,0.0,0.0,1
+FD004,PCNfR_dmd_demanded_corrected_fan_speed,False,constant within every operating condition,0.0,0.0,1
+FD004,W31_HPT_coolant_bleed,True,varies within operating condition,0.2538314491377215,0.011168174167797966,159
+FD004,W32_LPT_coolant_bleed,True,varies within operating condition,0.15225025840035078,0.011187777062700958,4684

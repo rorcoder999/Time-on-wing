@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "timeonwing"
+version = "0.1.0"
+description = "Turbofan remaining-useful-life estimation with uncertainty and a maintenance decision layer (NASA C-MAPSS)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "lightgbm>=4.0",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+    "ruptures>=1.1",
+]
+
+[project.optional-dependencies]
+deep = ["torch>=2.0"]
+dashboard = ["streamlit>=1.30", "plotly>=5.18"]
+dev = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+include = ["timeonwing*"]
+
+[tool.pytest.ini_options]
+testpaths = ["timeonwing/tests"]
+addopts = "-q"
