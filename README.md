@@ -124,9 +124,10 @@ timeonwing/
 **Condition-wise scaling.** The three operational settings are collapsed onto a
 coarse grid to recover the exact number of flight conditions, then k-means gives
 the centres. The fitter asserts the count against what the subset documents and
-checks the clusters are actually separated — the measured ratio of the closest
-centre gap to the widest within-cluster radius is ~1300 on FD002 and FD004, so
-this is not a marginal partition. Each sensor is then standardised within its
+checks the clusters are actually separated — on FD002 and FD004 the closest
+centre gap is three orders of magnitude larger than the widest within-cluster
+radius, so this is not a marginal partition. The measured ratio is recorded per
+subset in the run artifacts. Each sensor is then standardised within its
 condition, with statistics from training engines only.
 
 **Sensor selection by measurement.** No hardcoded "drop sensors 1, 5, 6, 10, 16,

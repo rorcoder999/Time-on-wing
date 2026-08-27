@@ -149,6 +149,20 @@ def test_dropped_sensor_sets_differ_between_subsets(fd001, fd004):
 
 
 @needs_raw_data
+@pytest.mark.parametrize(
+    "name,expected_kept", [("FD001", 14), ("FD002", 14), ("FD003", 15), ("FD004", 16)]
+)
+def test_measured_sensor_retention_per_subset(name, expected_kept):
+    """Pins the counts quoted in the README. They are measured, not chosen: the
+    six-condition subsets keep channels that carry no within-condition variation
+    at sea level, which is exactly why a shared drop-list is wrong."""
+    subset = load_subset(name, RAW_ROOT)
+    prepared = prepare_subset(subset)
+    assert len(prepared.feature_columns) == expected_kept
+    assert len(prepared.preprocessor.dropped_sensors) == 21 - expected_kept
+
+
+@needs_raw_data
 def test_condition_wise_scaling_beats_global_scaling_on_fd004(fd004):
     """Within-condition standardisation should leave a much larger share of the
     sensor variance to degradation than a global standardiser does."""

@@ -297,8 +297,9 @@ def build_report(
     figure_error_structure(buckets, figures_dir, best_point_models)
     figure_calibration(calibration, figures_dir)
     figure_policy(policy, figures_dir, policy_model)
-    figure_fleet_view(recommendations, figures_dir, "FD004" if "FD004" in subsets else subsets[0], policy_model)
-    figure_health_and_onset(figures_dir, "FD004" if "FD004" in subsets else subsets[0], raw_root, int(config["rul_cap"]))
+    showcase = "FD004" if "FD004" in subsets else subsets[-1]
+    figure_fleet_view(recommendations, figures_dir, showcase, policy_model)
+    figure_health_and_onset(figures_dir, showcase, raw_root, int(config["rul_cap"]))
 
     headline = policy[(policy["cost_ratio"] == HEADLINE_RATIO) & (policy["model"] == policy_model)]
     headline_pivot = headline.pivot(index="policy", columns="subset", values="cost_per_engine")
@@ -407,7 +408,7 @@ def build_report(
         .round(2)
     )
     add(onset_pivot.reset_index().to_markdown(index=False) + "\n")
-    add("![health](results/figures/health_index_FD004.png)\n")
+    add(f"![health](results/figures/health_index_{showcase}.png)\n")
     lead_rows = []
     for entry in onset_summaries:
         lead_rows.append(
@@ -432,28 +433,24 @@ def build_report(
         "interval drawn as a bar, one alarm colour reserved for engines the policy says to "
         "remove now.\n"
     )
-    add("![fleet](results/figures/fleet_view_FD004.png)\n")
+    add(f"![fleet](results/figures/fleet_view_{showcase}.png)\n")
 
     # -- cap sensitivity ---------------------------------------------------
     if cap_sweep_path.exists():
         add("## 6. R_early sensitivity\n")
         cap = pd.read_csv(cap_sweep_path)
-        best = (
-            cap[cap["model"] == "lightgbm"]
-            .groupby("subset")
-            .apply(
-                lambda g: pd.Series(
-                    {
-                        "best cap by RMSE": int(g.loc[g["rmse"].idxmin(), "rul_cap"]),
-                        "RMSE there": round(float(g["rmse"].min()), 2),
-                        "best cap by NASA score": int(g.loc[g["nasa_score"].idxmin(), "rul_cap"]),
-                        "score there": round(float(g["nasa_score"].min()), 1),
-                    }
-                ),
-                include_groups=False,
+        rows = []
+        for subset_name, group in cap[cap["model"] == "lightgbm"].groupby("subset"):
+            rows.append(
+                {
+                    "subset": subset_name,
+                    "best cap by RMSE": int(group.loc[group["rmse"].idxmin(), "rul_cap"]),
+                    "RMSE there": round(float(group["rmse"].min()), 2),
+                    "best cap by NASA score": int(group.loc[group["nasa_score"].idxmin(), "rul_cap"]),
+                    "score there": round(float(group["nasa_score"].min()), 1),
+                }
             )
-            .reset_index()
-        )
+        best = pd.DataFrame(rows)
         add(
             "The cap is a hyperparameter, not a constant. Swept for the LightGBM model, the two "
             "metrics do not agree on where it should sit:\n"

@@ -138,7 +138,9 @@ def fleet_view(run: str, analysis: str, subset: str, model: str, ratio: float) -
                 marker=dict(color=colour, line=dict(width=0)),
                 name=name,
                 width=0.55,
-                hovertemplate="%{y}<br>interval %{base:.0f}–%{x:.0f}<extra></extra>",
+                customdata=np.stack([rows["lower_bound"], rows["upper_bound"]], axis=1),
+                hovertemplate="%{y}<br>interval %{customdata[0]:.0f}–%{customdata[1]:.0f} cyc"
+                              "<extra></extra>",
             )
         )
     figure.add_trace(
