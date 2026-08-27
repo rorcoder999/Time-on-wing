@@ -1,0 +1,11 @@
+# Engine condition monitoring display, not a data-science notebook.
+[theme]
+base = "light"
+primaryColor = "#23566B"
+backgroundColor = "#F3F2EE"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1B1F23"
+font = "monospace"
+
+[server]
+headless = true

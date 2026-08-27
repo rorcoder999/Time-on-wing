@@ -1,0 +1,85 @@
+{
+  "subset": "FD003",
+  "n_train_units": 100,
+  "n_test_units": 100,
+  "n_conditions_documented": 1,
+  "n_conditions_recovered": 1,
+  "condition_separation_ratio": Infinity,
+  "fault_modes": [
+    "HPC degradation",
+    "Fan degradation"
+  ],
+  "rul_cap": 125,
+  "sensors_kept": [
+    "T24_LPC_outlet_temp",
+    "T30_HPC_outlet_temp",
+    "T50_LPT_outlet_temp",
+    "P15_bypass_duct_pressure",
+    "P30_HPC_outlet_pressure",
+    "Nf_fan_speed",
+    "Nc_core_speed",
+    "Ps30_HPC_static_pressure",
+    "phi_fuel_flow_ratio",
+    "NRf_corrected_fan_speed",
+    "NRc_corrected_core_speed",
+    "BPR_bypass_ratio",
+    "htBleed_bleed_enthalpy",
+    "W31_HPT_coolant_bleed",
+    "W32_LPT_coolant_bleed"
+  ],
+  "sensors_dropped": [
+    {
+      "sensor": "T2_fan_inlet_temp",
+      "reason": "constant within every operating condition"
+    },
+    {
+      "sensor": "P2_fan_inlet_pressure",
+      "reason": "constant within every operating condition"
+    },
+    {
+      "sensor": "epr_engine_pressure_ratio",
+      "reason": "quantised: at most 4 distinct values within a condition (< 5)"
+    },
+    {
+      "sensor": "farB_burner_fuel_air_ratio",
+      "reason": "constant within every operating condition"
+    },
+    {
+      "sensor": "Nf_dmd_demanded_fan_speed",
+      "reason": "constant within every operating condition"
+    },
+    {
+      "sensor": "PCNfR_dmd_demanded_corrected_fan_speed",
+      "reason": "constant within every operating condition"
+    }
+  ],
+  "feature_columns": [
+    "T24_LPC_outlet_temp",
+    "T30_HPC_outlet_temp",
+    "T50_LPT_outlet_temp",
+    "P15_bypass_duct_pressure",
+    "P30_HPC_outlet_pressure",
+    "Nf_fan_speed",
+    "Nc_core_speed",
+    "Ps30_HPC_static_pressure",
+    "phi_fuel_flow_ratio",
+    "NRf_corrected_fan_speed",
+    "NRc_corrected_core_speed",
+    "BPR_bypass_ratio",
+    "htBleed_bleed_enthalpy",
+    "W31_HPT_coolant_bleed",
+    "W32_LPT_coolant_bleed",
+    "health_index"
+  ],
+  "window": {
+    "requested_length": 30,
+    "length": 30,
+    "padding": "none",
+    "min_test_length": 38,
+    "n_test_units_padded": 0,
+    "note": "requested length fits every test unit"
+  },
+  "n_train_windows": 21820,
+  "n_test_windows": 100,
+  "health_index_monotonicity": 0.8038586515028432
+}

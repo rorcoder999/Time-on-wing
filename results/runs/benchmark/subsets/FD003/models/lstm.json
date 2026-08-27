@@ -1,0 +1,31 @@
+{
+  "subset": "FD003",
+  "model": "lstm",
+  "registry_name": "lstm",
+  "params": {
+    "epochs": 40,
+    "patience": 6
+  },
+  "train_seconds": 61.427333377000195,
+  "window_length": 30,
+  "n_train_windows": 17086,
+  "test": {
+    "n": 100,
+    "rmse": 16.230466379812146,
+    "mae": 12.206927757263184,
+    "bias": -0.5069890403747559,
+    "nasa_score": 539.2027772120713,
+    "nasa_score_per_engine": 5.392027772120713,
+    "late_fraction": 0.52
+  },
+  "test_capped": {
+    "n": 100,
+    "rmse": 14.736373326511572,
+    "mae": 10.646927757263184,
+    "bias": 1.0530109596252442,
+    "nasa_score": 494.7364783895735,
+    "nasa_score_per_engine": 4.947364783895735,
+    "late_fraction": 0.52
+  },
+  "cv": null
+}
