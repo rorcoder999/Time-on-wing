@@ -1,0 +1,51 @@
+{
+  "subset": "FD004",
+  "model": "mc_dropout",
+  "registry_name": "mc_dropout",
+  "params": {
+    "architecture": "lstm",
+    "n_samples": 50,
+    "dropout": 0.2,
+    "epochs": 40,
+    "patience": 6
+  },
+  "train_seconds": 76.87079929099991,
+  "window_length": 19,
+  "n_train_windows": 44701,
+  "test": {
+    "n": 248,
+    "rmse": 27.625296747538826,
+    "mae": 20.704054949745053,
+    "bias": -6.462081572701854,
+    "nasa_score": 5121.117516881952,
+    "nasa_score_per_engine": 20.649667406782065,
+    "late_fraction": 0.4838709677419355
+  },
+  "test_capped": {
+    "n": 248,
+    "rmse": 16.593937062719746,
+    "mae": 12.010506562648281,
+    "bias": 2.23146681439492,
+    "nasa_score": 1778.3422873693285,
+    "nasa_score_per_engine": 7.1707350297150345,
+    "late_fraction": 0.4838709677419355
+  },
+  "intervals": {
+    "quantiles": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95
+    ],
+    "nominal_coverage": 0.8999999999999999,
+    "empirical_coverage": 0.2862903225806452,
+    "mean_width": 16.72913720867326,
+    "interval_score": 304.1136643228029,
+    "coverage_error": -0.6137096774193547,
+    "calibration_error": 0.2238479262672811
+  },
+  "cv": null
+}

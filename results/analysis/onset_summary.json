@@ -1,0 +1,110 @@
+[
+  {
+    "subset": "FD001",
+    "train_cusum": {
+      "n_units": 100,
+      "n_detected": 100,
+      "detection_rate": 1.0,
+      "median_onset_cycle": 87.0,
+      "median_lead_cycles": 109.0,
+      "median_onset_fraction_of_life": 0.4517716789073573
+    },
+    "train_ruptures_retrospective": {
+      "n_units": 100,
+      "n_detected": 100,
+      "detection_rate": 1.0,
+      "median_onset_cycle": 151.0,
+      "median_lead_cycles": 47.0,
+      "median_onset_fraction_of_life": 0.7563126506788479
+    },
+    "test_cusum": {
+      "n_units": 100,
+      "n_detected": 75,
+      "detection_rate": 0.75,
+      "median_onset_cycle": 87.0,
+      "median_lead_cycles": 62.0,
+      "median_onset_fraction_of_life": 0.6461538461538462
+    }
+  },
+  {
+    "subset": "FD002",
+    "train_cusum": {
+      "n_units": 260,
+      "n_detected": 260,
+      "detection_rate": 1.0,
+      "median_onset_cycle": 99.0,
+      "median_lead_cycles": 100.0,
+      "median_onset_fraction_of_life": 0.5093633933840119
+    },
+    "train_ruptures_retrospective": {
+      "n_units": 260,
+      "n_detected": 260,
+      "detection_rate": 1.0,
+      "median_onset_cycle": 151.0,
+      "median_lead_cycles": 50.0,
+      "median_onset_fraction_of_life": 0.7542508565756187
+    },
+    "test_cusum": {
+      "n_units": 259,
+      "n_detected": 166,
+      "detection_rate": 0.640926640926641,
+      "median_onset_cycle": 101.5,
+      "median_lead_cycles": 60.0,
+      "median_onset_fraction_of_life": 0.635685071574642
+    }
+  },
+  {
+    "subset": "FD003",
+    "train_cusum": {
+      "n_units": 100,
+      "n_detected": 100,
+      "detection_rate": 1.0,
+      "median_onset_cycle": 114.0,
+      "median_lead_cycles": 114.5,
+      "median_onset_fraction_of_life": 0.5214081471965522
+    },
+    "train_ruptures_retrospective": {
+      "n_units": 100,
+      "n_detected": 100,
+      "detection_rate": 1.0,
+      "median_onset_cycle": 171.0,
+      "median_lead_cycles": 50.5,
+      "median_onset_fraction_of_life": 0.7872348844571067
+    },
+    "test_cusum": {
+      "n_units": 100,
+      "n_detected": 80,
+      "detection_rate": 0.8,
+      "median_onset_cycle": 105.5,
+      "median_lead_cycles": 63.0,
+      "median_onset_fraction_of_life": 0.6485294117647059
+    }
+  },
+  {
+    "subset": "FD004",
+    "train_cusum": {
+      "n_units": 249,
+      "n_detected": 249,
+      "detection_rate": 1.0,
+      "median_onset_cycle": 128.0,
+      "median_lead_cycles": 104.0,
+      "median_onset_fraction_of_life": 0.551219512195122
+    },
+    "train_ruptures_retrospective": {
+      "n_units": 249,
+      "n_detected": 249,
+      "detection_rate": 1.0,
+      "median_onset_cycle": 176.0,
+      "median_lead_cycles": 53.0,
+      "median_onset_fraction_of_life": 0.7728937728937729
+    },
+    "test_cusum": {
+      "n_units": 248,
+      "n_detected": 158,
+      "detection_rate": 0.6370967741935484,
+      "median_onset_cycle": 130.5,
+      "median_lead_cycles": 56.5,
+      "median_onset_fraction_of_life": 0.6892153413089375
+    }
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "subset": "FD004",
+  "model": "deep_ensemble",
+  "registry_name": "deep_ensemble",
+  "params": {
+    "architecture": "lstm",
+    "n_members": 5,
+    "epochs": 40,
+    "patience": 6
+  },
+  "train_seconds": 626.312758868,
+  "window_length": 19,
+  "n_train_windows": 44701,
+  "test": {
+    "n": 248,
+    "rmse": 27.847748074999814,
+    "mae": 21.07811161202769,
+    "bias": -6.867922200310614,
+    "nasa_score": 5162.160374699708,
+    "nasa_score_per_engine": 20.8151628012085,
+    "late_fraction": 0.4879032258064516
+  },
+  "test_capped": {
+    "n": 248,
+    "rmse": 16.72224556017796,
+    "mae": 12.384563224930917,
+    "bias": 1.8256261867861594,
+    "nasa_score": 1810.8027096769656,
+    "nasa_score_per_engine": 7.301623829342604,
+    "late_fraction": 0.4879032258064516
+  },
+  "intervals": {
+    "quantiles": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95
+    ],
+    "nominal_coverage": 0.8999999999999999,
+    "empirical_coverage": 0.625,
+    "mean_width": 41.18886589234875,
+    "interval_score": 236.07123139596737,
+    "coverage_error": -0.2749999999999999,
+    "calibration_error": 0.09711981566820274
+  },
+  "cv": null
+}
