@@ -148,6 +148,11 @@ def test_removal_recommendations_flag_the_engines_nearest_the_limit():
     assert 0 < len(flagged) < n
     # The ten dying engines are the ones a planner should be looking at.
     assert set(range(n - 10, n)) <= set(flagged["unit"])
-    # The limit line sits exactly where the per-engine policy flips.
+    # The limit line sits exactly where the per-engine policy flips, and the
+    # alarm set is readable straight off the screen: red iff the lower bound is
+    # at or left of the line.
     assert threshold == pytest.approx(flagged["lower_bound"].max())
-    assert (flagged["recommended_lead_cycles"] == 0).all()
+    assert (flagged["lower_bound"] <= threshold).all()
+    assert (table.loc[~table["alert"], "lower_bound"] > threshold).all()
+    # Every engine the policy says to remove now is on the list.
+    assert table.loc[table["recommended_lead_cycles"] == 0, "alert"].all()

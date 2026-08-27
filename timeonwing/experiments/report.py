@@ -21,7 +21,12 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from ..data.loader import SUBSETS, channel_symbol  # noqa: E402
-from ..evaluation.analysis import baseline_gap, load_run, markdown_table  # noqa: E402
+from ..evaluation.analysis import (  # noqa: E402
+    MODEL_ORDER,
+    baseline_gap,
+    load_run,
+    markdown_table,
+)
 from ..style import PALETTE, SERIES, use_style  # noqa: E402
 
 log = logging.getLogger("timeonwing.report")
@@ -102,33 +107,52 @@ def figure_calibration(calibration: pd.DataFrame, out: Path) -> None:
         ax.set_xlabel("nominal quantile")
     axes[0].set_ylabel("empirical quantile")
     axes[0].legend(fontsize=7)
-    fig.suptitle("CALIBRATION — a point below the diagonal means the interval is too narrow", y=1.04)
+    fig.suptitle(
+        "CALIBRATION — a curve flatter than the diagonal means intervals that are too narrow", y=1.04
+    )
     fig.savefig(out / "calibration.png")
     plt.close(fig)
 
 
 def figure_policy(policy: pd.DataFrame, out: Path, model: str) -> None:
-    fig, axes = plt.subplots(1, 4, figsize=(13, 3.5), sharey=False)
+    """Hard time against the model policy, on a linear axis.
+
+    Run-to-failure is left off the plot on purpose: it costs exactly the failure
+    cost per engine at every ratio, so on a shared axis it is a straight line
+    two orders of magnitude up that flattens the comparison actually in
+    question.
+    """
+    fig, axes = plt.subplots(1, 4, figsize=(13, 3.6), sharey=False)
     for ax, subset in zip(axes, SUBSETS):
         block = policy[(policy["subset"] == subset) & (policy["model"] == model)]
-        for i, name in enumerate(("run_to_failure", "hard_time", "model")):
+        for i, name in enumerate(("hard_time", "model")):
             rows = block[block["policy"] == name].sort_values("cost_ratio")
             if rows.empty:
                 continue
             ax.plot(
-                rows["cost_ratio"], rows["cost_per_engine"], marker="o", ms=3,
-                color=SERIES[i % len(SERIES)], label=name,
+                rows["cost_ratio"], rows["cost_per_engine"], marker="o", ms=3.5,
+                color=SERIES[i + 1], label=name,
             )
         ax.set_xscale("log")
-        ax.set_yscale("log")
         ax.axvline(HEADLINE_RATIO, color=PALETTE["muted"], ls=":", lw=1)
+        headline = block[block["cost_ratio"] == HEADLINE_RATIO].set_index("policy")
+        if {"hard_time", "model"} <= set(headline.index):
+            hard = headline.loc["hard_time", "cost_per_engine"]
+            mdl = headline.loc["model", "cost_per_engine"]
+            delta = (mdl - hard) / hard * 100.0
+            ax.annotate(
+                f"{delta:+.1f}% at 20:1",
+                xy=(HEADLINE_RATIO, mdl), xytext=(4, 8), textcoords="offset points",
+                fontsize=8, color=PALETTE["alarm"] if delta >= 0 else PALETTE["ok"],
+            )
         ax.set_title(subset, loc="left")
         ax.set_xlabel("C_failure / C_removal")
     axes[0].set_ylabel("expected cost per engine\n[planned removals]")
-    axes[0].legend(fontsize=7)
+    axes[0].legend(fontsize=8)
     fig.suptitle(
-        f"MAINTENANCE POLICY COST — {model} predictive distribution vs the two standard policies",
-        y=1.03,
+        f"MAINTENANCE POLICY COST — {model} distribution vs a cost-optimal hard time\n"
+        "run-to-failure omitted: it costs exactly C_failure per engine at every ratio",
+        y=1.06,
     )
     fig.savefig(out / "policy_sweep.png")
     plt.close(fig)
@@ -136,11 +160,16 @@ def figure_policy(policy: pd.DataFrame, out: Path, model: str) -> None:
 
 def figure_fleet_view(recommendations: pd.DataFrame, out: Path, subset: str, model: str) -> None:
     """Static export of the fleet screen: engines sorted by predicted RUL."""
-    block = recommendations[
+    fleet = recommendations[
         (recommendations["subset"] == subset) & (recommendations["model"] == model)
     ].sort_values("predicted_rul")
-    block = block.head(40)
-    threshold = float(block["removal_threshold"].iloc[0])
+    threshold = float(fleet["removal_threshold"].iloc[0])
+    alerted = int(fleet["alert"].sum())
+    # Sample evenly down the sorted fleet rather than taking the worst 40: the
+    # top of a real screen is all alarm, which is correct in operation and
+    # useless as a picture of where the limit line falls.
+    step = max(1, len(fleet) // 40)
+    block = fleet.iloc[::step].head(40)
 
     fig, ax = plt.subplots(figsize=(7.6, 9.2))
     positions = np.arange(len(block))
@@ -160,7 +189,8 @@ def figure_fleet_view(recommendations: pd.DataFrame, out: Path, subset: str, mod
     ax.set_xlabel("remaining useful life [cycles]")
     ax.set_title(
         f"FLEET STATUS — {subset} · {model} · 80% interval · o = truth\n"
-        f"{int(block['alert'].sum())} of {len(block)} shown engines at or past the removal limit",
+        f"every {step}th engine by predicted RUL · "
+        f"{alerted} of {len(fleet)} in the fleet at or past the removal limit",
         loc="left",
     )
     fig.savefig(out / f"fleet_view_{subset}.png")
@@ -231,9 +261,18 @@ def dropped_sensor_table(run_dir: Path, subsets: list[str]) -> str:
                 {"subset": subset, "sensor": channel_symbol(entry["sensor"]), "reason": entry["reason"]}
             )
     frame = pd.DataFrame(rows)
+    def _label(reason: str) -> str:
+        if reason == "constant within every operating condition":
+            return "dropped — constant"
+        if reason.startswith("quantised"):
+            levels = reason.split("at most ")[1].split(" distinct")[0]
+            return f"dropped — {levels} levels"
+        return f"dropped — {reason}"
+
+    frame["verdict"] = frame["reason"].map(_label)
     pivot = (
-        frame.assign(dropped="dropped")
-        .pivot_table(index=["sensor", "reason"], columns="subset", values="dropped", aggfunc="first")
+        frame.pivot_table(index="sensor", columns="subset", values="verdict", aggfunc="first")
+        .reindex(columns=subsets)
         .fillna("kept")
         .reset_index()
     )
@@ -244,14 +283,16 @@ def uncertainty_table(results: pd.DataFrame) -> str:
     rows = results[results["model"].isin(UNCERTAINTY_MODELS)].copy()
     if rows.empty:
         return "_no interval predictions in this run_"
-    table = rows.pivot_table(
-        index="model",
-        columns="subset",
-        values=["interval_empirical_coverage", "interval_mean_width", "interval_calibration_error"],
-    )
-    table = table.round(3)
-    table.columns = [f"{a.replace('interval_', '')} · {b}" for a, b in table.columns]
-    return table.reset_index().to_markdown(index=False)
+    order = [m for m in UNCERTAINTY_MODELS if m in set(rows["model"])]
+    blocks = []
+    for column, title, digits in (
+        ("interval_empirical_coverage", "Coverage of the nominal 90% interval", 3),
+        ("interval_mean_width", "Mean interval width [cycles]", 1),
+        ("interval_calibration_error", "Calibration error (mean |empirical − nominal|)", 3),
+    ):
+        table = rows.pivot(index="model", columns="subset", values=column).loc[order].round(digits)
+        blocks.append(f"**{title}**\n\n" + table.reset_index().to_markdown(index=False))
+    return "\n\n".join(blocks)
 
 
 def policy_table(policy: pd.DataFrame, model: str, ratio: float = HEADLINE_RATIO) -> str:
@@ -357,7 +398,66 @@ def build_report(
         "`C_removal / mean engine life`, so pulling every engine immediately is not free — "
         "without that term the optimal policy at any cost ratio is to ground the fleet.\n"
     )
+    wins = sorted(s for s, v in advantage.items() if v < 0)
+    losses = sorted(s for s, v in advantage.items() if v >= 0)
+    if wins:
+        add(
+            f"The policy beats a cost-optimal hard time on {', '.join(wins)}"
+            + (f", and loses on {', '.join(losses)}.\n" if losses else ".\n")
+        )
+    if losses:
+        add(
+            f"Where it loses ({', '.join(losses)}) the intervals are wide enough that the "
+            "cost-optimal lead time collapses towards the hard-time answer, and the model then "
+            "pays for its extra caution without buying anything. That is the honest reading: "
+            "condition-based removal is worth something exactly in proportion to how much better "
+            "than the fleet average the model can tell engines apart.\n"
+        )
     add("![policy](results/figures/policy_sweep.png)\n")
+
+    # -- point estimates ---------------------------------------------------
+    add("### A point estimate cannot drive the decision\n")
+    add(
+        "The same decision layer, the same cost model, the only difference being whether the "
+        "policy is handed a distribution or a single number. A point prediction is a degenerate "
+        "distribution: the policy reads zero risk right up to the predicted RUL, runs the engine "
+        "there, and is wrong about half the time — at 20x the cost of having pulled it early.\n"
+    )
+    at_ratio = policy[policy["cost_ratio"] == HEADLINE_RATIO]
+    model_costs = at_ratio[at_ratio["policy"] == "model"].pivot(
+        index="model", columns="subset", values="cost_per_engine"
+    )
+    reference_rows = (
+        at_ratio[at_ratio["policy"].isin(("hard_time", "run_to_failure"))]
+        .groupby(["policy", "subset"])["cost_per_engine"]
+        .first()
+        .unstack()
+    )
+    combined = pd.concat([model_costs, reference_rows])
+    ordered = [m for m in MODEL_ORDER if m in combined.index] + ["hard_time", "run_to_failure"]
+    combined = combined.loc[[m for m in ordered if m in combined.index]]
+    interval_set = set(UNCERTAINTY_MODELS)
+    labelled = combined.copy()
+    labelled.insert(
+        0,
+        "policy input",
+        [
+            "quantiles" if m in interval_set else ("—" if m in ("hard_time", "run_to_failure") else "point")
+            for m in combined.index
+        ],
+    )
+    add(labelled.round(3).reset_index().rename(columns={"index": "model"}).to_markdown(index=False) + "\n")
+    failure_rates = at_ratio[at_ratio["policy"] == "model"].pivot(
+        index="model", columns="subset", values="failure_rate"
+    )
+    add("In-service failure rate under each policy, same cost ratio:\n")
+    add(
+        failure_rates.loc[[m for m in MODEL_ORDER if m in failure_rates.index]]
+        .round(3)
+        .reset_index()
+        .to_markdown(index=False)
+        + "\n"
+    )
 
     # -- benchmark ---------------------------------------------------------
     add("## 2. Benchmark — all four subsets, RMSE and the NASA score\n")
@@ -377,7 +477,13 @@ def build_report(
             "Change in RMSE relative to the last-cycle ridge baseline, per subset "
             "(negative = better than ridge):\n"
         )
-        add(gap.round(1).to_markdown() + "\n")
+        ordered_gap = gap.loc[[m for m in MODEL_ORDER if m in gap.index]]
+        add(ordered_gap.round(1).to_markdown() + "\n")
+        add(
+            "`lightgbm_quantile` is the same fitted model as `lightgbm` with three extra quantile "
+            "boosters attached, so its point metrics are identical by construction; it appears as "
+            "its own row because the decision layer consumes it differently.\n"
+        )
 
     # -- uncertainty -------------------------------------------------------
     add("## 3. Uncertainty\n")
@@ -387,7 +493,51 @@ def build_report(
         "absolute deviation of the whole quantile curve from the diagonal.\n"
     )
     add(uncertainty_table(results) + "\n")
+    add(
+        "No method reaches its nominal 90% on any subset. Two causes, and they pull in opposite "
+        "directions: the intervals really are too narrow (badly so for MC dropout), and the upper "
+        "bound is censored at the RUL cap, which removes coverage the model was never allowed to "
+        "claim. The decision layer is unaffected by the second cause — it only ever acts on the "
+        "lower tail — which is why the quantile and ensemble policies still avoid essentially "
+        "every in-service failure while MC dropout does not.\n"
+    )
     add("![calibration](results/figures/calibration.png)\n")
+    add(
+        "MC dropout is the control. Its dropout rate was tuned for regularisation, not for "
+        "calibration, so there is no reason its intervals should be right — and they are not. "
+        "The cost of that shows up in the decision layer above, not just on this plot, which is "
+        "the point of putting the two next to each other.\n"
+    )
+    add(
+        "Two structural notes on these curves. The upper quantiles are **right-censored at "
+        f"R_early = {config['rul_cap']}**: a model trained on a capped target cannot express a "
+        "belief about more life than the cap, so on the subsets with many high-RUL test engines "
+        "the top of every curve falls below the diagonal partly by construction rather than "
+        "through over-confidence.\n"
+    )
+    low_level = float(calibration["nominal"].min())
+    low = (
+        calibration[calibration["nominal"] == low_level]
+        .pivot(index="model", columns="subset", values="empirical")
+    )
+    add(
+        f"The low end is the one the decision layer acts on, and there a curve sitting *above* "
+        f"the diagonal is the dangerous direction: more engines failed sooner than the model's "
+        f"{low_level:.0%} quantile promised, so the lower bound is optimistic. At that level:\n"
+    )
+    add(
+        low.loc[[m for m in UNCERTAINTY_MODELS if m in low.index]]
+        .round(3)
+        .reset_index()
+        .to_markdown(index=False)
+        + "\n"
+    )
+    if "mc_dropout" in low.index:
+        worst = float((low.loc["mc_dropout"] / low_level).max())
+        add(
+            f"MC dropout overshoots its nominal {low_level:.0%} by up to {worst:.1f}x. That is "
+            "the number that turns into in-service failures in the policy table above.\n"
+        )
 
     # -- error structure ---------------------------------------------------
     add("## 4. Where the error is\n")
@@ -397,17 +547,30 @@ def build_report(
         "there yet.\n"
     )
     add("![error](results/figures/error_by_rul_bucket.png)\n")
-    add("### Pre-onset versus post-onset\n")
+    add("### Before and after degradation becomes detectable\n")
     add(
-        "CUSUM on the fused health index splits each engine's record at the cycle where "
-        "degradation first becomes observable. Errors either side of that line:\n"
+        "CUSUM on the fused health index flags the cycle where degradation first becomes "
+        "observable. Each test engine is scored at its truncation point, so the split that "
+        "matters is whether the detector had fired by then: `post-onset` engines were visibly "
+        "degrading when the record stopped, `no-onset` engines were not. These are two different "
+        "problems and a single headline RMSE averages them together.\n"
     )
-    onset_pivot = (
-        onset_errors[onset_errors["model"] == policy_model]
-        .pivot_table(index="subset", columns="onset_regime", values="rmse")
-        .round(2)
-    )
+    onset_block = onset_errors[onset_errors["model"] == policy_model]
+    onset_pivot = onset_block.pivot_table(
+        index="subset", columns="onset_regime", values=["n", "rmse"]
+    ).round(2)
+    onset_pivot.columns = [f"{b} · {a}" for a, b in onset_pivot.columns]
     add(onset_pivot.reset_index().to_markdown(index=False) + "\n")
+    if {"no-onset", "post-onset"} <= set(onset_block["onset_regime"]):
+        wide = onset_block.pivot_table(index="subset", columns="onset_regime", values="rmse")
+        factor = (wide["no-onset"] / wide["post-onset"]).max()
+        add(
+            f"On the multi-condition subsets the engines whose degradation had not yet become "
+            f"detectable carry up to {factor:.1f}x the RMSE of the ones that were visibly "
+            "degrading. That is not a modelling failure — nothing in those sensors carries the "
+            "answer yet — and on a real fleet it is exactly the population you would decline to "
+            "issue a prognostic for.\n"
+        )
     add(f"![health](results/figures/health_index_{showcase}.png)\n")
     lead_rows = []
     for entry in onset_summaries:
@@ -456,6 +619,21 @@ def build_report(
             "metrics do not agree on where it should sit:\n"
         )
         add(best.to_markdown(index=False) + "\n")
+        swept = sorted(cap["rul_cap"].unique())
+        at_edge = sorted(
+            set(best.loc[best["best cap by RMSE"] == swept[-1], "subset"])
+            | set(best.loc[best["best cap by RMSE"] == swept[0], "subset"])
+        )
+        if at_edge:
+            add(
+                f"On {', '.join(at_edge)} the RMSE optimum sits at the edge of the swept range "
+                f"({swept[0]}–{swept[-1]}), so the sweep has not bracketed it — the honest reading "
+                "is that those subsets want a looser cap than the inherited 125, not that 150 is "
+                "the answer. RMSE and the NASA score also disagree, and the score is the one that "
+                "knows a late prediction is the dangerous kind, so 125 is kept as the default: it "
+                "is close to the score's preference and it is what the literature reports, which "
+                "keeps the benchmark table comparable.\n"
+            )
         add("![caps](results/figures/rul_cap_sweep.png)\n")
 
     # -- data handling -----------------------------------------------------
@@ -466,6 +644,12 @@ def build_report(
         "not from a copied index list — which is why FD004 keeps channels FD001 discards:\n"
     )
     add(dropped_sensor_table(run_dir, subsets) + "\n")
+    add(
+        "Only sensors dropped somewhere appear above; every other channel is kept in all four "
+        "subsets. `P15` and `epr` are the case for measuring rather than inheriting: both are "
+        "quantised down to a couple of levels on FD001, and both come back as informative on the "
+        "two-fault-mode subsets. A shared drop-list would have discarded them everywhere.\n"
+    )
 
     out_path.write_text("\n".join(lines) + "\n")
     log.info("wrote %s", out_path)

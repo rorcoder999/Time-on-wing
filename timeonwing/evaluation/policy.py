@@ -391,9 +391,12 @@ def removal_recommendations(
 ) -> pd.DataFrame:
     """Per-engine recommendation for the fleet view.
 
-    ``alert`` is raised on the engines the cost-optimal policy says to remove
-    now: their expected cost of running on already exceeds the cost of pulling
-    a serviceable engine.
+    ``alert`` is raised when the engine's lower predictive bound has crossed the
+    fleet removal limit. The limit itself is placed where the per-engine policy
+    flips (see :func:`decision_boundary`), so the alarm set contains every
+    engine the policy says to remove now -- and the screen stays readable,
+    because a planner can see why a row is red from the row itself rather than
+    having to trust a per-engine optimisation they cannot see.
     """
     lead = optimal_lead_times(distribution, cost, max_lead=max_lead)
     lower = distribution.quantile(alert_quantile)
@@ -406,7 +409,7 @@ def removal_recommendations(
             "lower_bound": lower,
             "upper_bound": distribution.quantile(1.0 - alert_quantile),
             "recommended_lead_cycles": lead,
-            "alert": lead <= 0.0,
+            "alert": lower <= threshold,
         }
     ).sort_values("predicted_rul")
     table.attrs["removal_threshold"] = float(threshold)
