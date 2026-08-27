@@ -19,6 +19,7 @@ import streamlit as st
 from timeonwing.dashboard import data as D
 from timeonwing.dashboard.theme import CSS, register_template, status_strip
 from timeonwing.data.loader import channel_symbol
+from timeonwing.evaluation.analysis import MODEL_ORDER
 from timeonwing.evaluation.policy import (
     CostModel,
     PredictiveDistribution,
@@ -116,8 +117,25 @@ def fleet_view(run: str, analysis: str, subset: str, model: str, ratio: float) -
         unsafe_allow_html=True,
     )
 
-    shown = st.slider("engines shown (lowest predicted RUL first)", 10, len(table), min(40, len(table)), 5)
-    block = table.sort_values("predicted_rul").head(shown)
+    controls = st.columns([2, 3])
+    with controls[0]:
+        view = st.radio(
+            "view",
+            ("whole fleet, sampled", "most urgent first"),
+            horizontal=True,
+            help=(
+                "The top of a fleet list sorted by RUL is all alarm, which is correct in "
+                "operation and useless as a picture of where the limit falls."
+            ),
+        )
+    with controls[1]:
+        shown = st.slider("engines shown", 10, min(80, len(table)), min(40, len(table)), 5)
+    ordered = table.sort_values("predicted_rul")
+    if view == "most urgent first":
+        block = ordered.head(shown)
+    else:
+        step = max(1, len(ordered) // shown)
+        block = ordered.iloc[::step].head(shown)
 
     figure = go.Figure()
     labels = [f"ESN {int(u):03d}" for u in block["unit"]]
@@ -162,7 +180,7 @@ def fleet_view(run: str, analysis: str, subset: str, model: str, ratio: float) -
     )
     figure.update_layout(
         barmode="overlay",
-        height=max(360, 22 * len(block)),
+        height=max(360, 21 * len(block)),
         xaxis_title="remaining useful life [cycles]",
         yaxis=dict(autorange="reversed"),
         legend=dict(orientation="h", y=-0.08),
@@ -220,18 +238,25 @@ def unit_view(run: str, analysis: str, subset: str) -> None:
             default=list(bundle.prepared.feature_columns)[:4],
             format_func=channel_symbol,
         )
+        smoothing = st.slider(
+            "trend smoothing [cycles]", 1, 25, 9, 2,
+            help="Rolling median. Cycle-to-cycle scatter is sensor noise; the drift is the signal.",
+        )
         figure = go.Figure()
         for i, sensor in enumerate(sensors):
+            series = block[sensor]
+            if smoothing > 1:
+                series = series.rolling(smoothing, min_periods=1, center=True).median()
             figure.add_trace(
                 go.Scatter(
-                    x=block["cycle"], y=block[sensor], mode="lines",
-                    name=channel_symbol(sensor), line=dict(width=1, color=SERIES[i % len(SERIES)]),
+                    x=block["cycle"], y=series, mode="lines",
+                    name=channel_symbol(sensor), line=dict(width=1.2, color=SERIES[i % len(SERIES)]),
                 )
             )
         if onset_cycle:
             figure.add_vline(x=onset_cycle, line=dict(color=PALETTE["alarm"], width=1.2, dash="dot"))
         figure.update_layout(
-            height=330, title="SENSOR TRACES — condition-normalised",
+            height=330, title="SENSOR TRACES — condition-normalised, rolling median",
             xaxis_title="cycle", yaxis_title="z within operating condition",
             legend=dict(orientation="h", y=-0.22),
         )
@@ -346,7 +371,7 @@ def model_view(run: str, analysis: str, subset: str, model: str) -> None:
                                name=name, line=dict(color=SERIES[i % len(SERIES)], width=1.4))
                 )
         figure.update_layout(
-            height=330, title="CALIBRATION — below the diagonal means over-confident",
+            height=330, title="CALIBRATION — flatter than the diagonal = intervals too narrow",
             xaxis_title="nominal quantile", yaxis_title="empirical quantile",
             legend=dict(orientation="h", y=-0.22),
         )
@@ -354,7 +379,10 @@ def model_view(run: str, analysis: str, subset: str, model: str) -> None:
 
     st.markdown("### Benchmark — all subsets")
     table = metrics.pivot(index="model", columns="subset", values=["test_rmse", "test_nasa_score"])
-    st.dataframe(table.round(2), use_container_width=True)
+    ladder = [m for m in MODEL_ORDER if m in table.index] + [
+        m for m in table.index if m not in MODEL_ORDER
+    ]
+    st.dataframe(table.loc[ladder].round(2), use_container_width=True)
 
     preprocessing = _preprocessing(run, analysis, subset)
     st.markdown("### Data handling")
@@ -410,33 +438,37 @@ def policy_view(run: str, analysis: str, subset: str, model: str, ratio: float) 
     )
 
     sweep = _analysis(run, analysis, "policy_sweep.csv")
-    left, right = st.columns([3, 2])
+    left, right = st.columns([5, 3])
     with left:
         figure = go.Figure()
         if sweep is not None:
             block = sweep[(sweep["subset"] == subset) & (sweep["model"] == model)]
-            for i, name in enumerate(("run_to_failure", "hard_time", "model")):
+            # run-to-failure is left off the chart: it costs exactly C_failure at
+            # every ratio, so on a shared axis it flattens the comparison that
+            # matters. It stays in the table alongside.
+            for i, name in enumerate(("hard_time", "model")):
                 rows = block[block["policy"] == name].sort_values("cost_ratio")
                 if rows.empty:
                     continue
                 figure.add_trace(
                     go.Scatter(x=rows["cost_ratio"], y=rows["cost_per_engine"], mode="lines+markers",
-                               name=name, line=dict(color=SERIES[i % len(SERIES)], width=1.6))
+                               name=name, line=dict(color=SERIES[i + 1], width=1.6))
                 )
         figure.add_vline(x=ratio, line=dict(color=PALETTE["alarm"], width=1.2, dash="dot"))
         figure.update_layout(
-            height=360, title="EXPECTED COST PER ENGINE VS COST RATIO",
+            height=360,
+            title="EXPECTED COST PER ENGINE — model vs cost-optimal hard time",
             xaxis_title="C_failure / C_removal", yaxis_title="cost [planned removals]",
-            xaxis_type="log", yaxis_type="log", legend=dict(orientation="h", y=-0.2),
+            xaxis_type="log", legend=dict(orientation="h", y=1.06, x=0),
         )
         st.plotly_chart(figure, use_container_width=True)
     with right:
         display = comparison.reset_index()[
-            ["policy", "cost_per_engine", "failure_rate", "mean_wasted_life", "mean_lead_time"]
+            ["policy", "cost_per_engine", "failure_rate", "mean_wasted_life"]
         ].rename(
             columns={
-                "cost_per_engine": "cost/engine", "failure_rate": "failure rate",
-                "mean_wasted_life": "life wasted [cyc]", "mean_lead_time": "lead [cyc]",
+                "cost_per_engine": "cost/ESN", "failure_rate": "fail rate",
+                "mean_wasted_life": "waste [cyc]",
             }
         )
         st.dataframe(display.round(3), use_container_width=True, hide_index=True)

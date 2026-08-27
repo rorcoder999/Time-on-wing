@@ -58,6 +58,16 @@ make all                               # benchmark -> analysis -> RESULTS.md
 streamlit run timeonwing/dashboard/app.py
 ```
 
+| fleet | engine |
+|---|---|
+| ![fleet](docs/screenshots/dashboard_fleet.png) | ![engine](docs/screenshots/dashboard_engine.png) |
+| every engine sorted by predicted RUL, interval as a bar, one alarm colour for the engines the policy has called | sensor traces with detected onset, the fused health index, and how the estimate and its interval evolved as the record arrived |
+
+| model | policy |
+|---|---|
+| ![model](docs/screenshots/dashboard_model.png) | ![policy](docs/screenshots/dashboard_policy.png) |
+| error against true RUL, calibration, the four-subset benchmark, and the per-subset data-handling facts | the cost-ratio slider driving the removal limit, against run-to-failure and hard-time replacement |
+
 `make all` runs the four-subset benchmark across nine models, the post-run
 analysis (error structure, onset split, calibration, policy sweep), the R_early
 sensitivity study, and regenerates `RESULTS.md` and every figure in it. On a
