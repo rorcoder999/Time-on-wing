@@ -1,0 +1,41 @@
+{
+  "subset": "FD001",
+  "model": "naive_mean",
+  "registry_name": "naive_mean",
+  "params": {},
+  "train_seconds": 0.00011732799998753762,
+  "window_length": 30,
+  "n_train_windows": 14127,
+  "test": {
+    "n": 100,
+    "rmse": 41.84802880381411,
+    "mae": 36.17415878295898,
+    "bias": 4.938412170410157,
+    "nasa_score": 18507.37273240996,
+    "nasa_score_per_engine": 185.0737273240996,
+    "late_fraction": 0.45
+  },
+  "test_capped": {
+    "n": 100,
+    "rmse": 40.521210702662046,
+    "mae": 35.10415878295898,
+    "bias": 6.008412170410156,
+    "nasa_score": 18058.849267798916,
+    "nasa_score_per_engine": 180.58849267798917,
+    "late_fraction": 0.45
+  },
+  "cv": {
+    "n_mean": 100.0,
+    "rmse_mean": 41.790810004154345,
+    "mae_mean": 36.67652572631836,
+    "bias_mean": 5.559072509765625,
+    "nasa_score_mean": 21686.15607124108,
+    "nasa_score_per_engine_mean": 216.8615607124108,
+    "late_fraction_mean": 0.512,
+    "rmse_uncapped_mean": 55.822384332654494,
+    "rmse_std": 2.1480106332774556,
+    "nasa_score_per_engine_std": 26.337100092331447,
+    "n_folds": 5,
+    "target": "capped"
+  }
+}

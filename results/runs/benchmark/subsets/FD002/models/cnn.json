@@ -1,0 +1,31 @@
+{
+  "subset": "FD002",
+  "model": "cnn",
+  "registry_name": "cnn",
+  "params": {
+    "epochs": 40,
+    "patience": 6
+  },
+  "train_seconds": 16.478457800000115,
+  "window_length": 21,
+  "n_train_windows": 38764,
+  "test": {
+    "n": 259,
+    "rmse": 29.770036717065384,
+    "mae": 20.526043503440945,
+    "bias": -8.40445968635294,
+    "nasa_score": 18304.525966125242,
+    "nasa_score_per_engine": 70.67384542905499,
+    "late_fraction": 0.4749034749034749
+  },
+  "test_capped": {
+    "n": 259,
+    "rmse": 16.942761055602563,
+    "mae": 13.03183500923245,
+    "bias": -0.9102511921444455,
+    "nasa_score": 1405.7418491966305,
+    "nasa_score_per_engine": 5.427574707322898,
+    "late_fraction": 0.4749034749034749
+  },
+  "cv": null
+}

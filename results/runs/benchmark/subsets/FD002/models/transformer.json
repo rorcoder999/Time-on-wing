@@ -1,0 +1,31 @@
+{
+  "subset": "FD002",
+  "model": "transformer",
+  "registry_name": "transformer",
+  "params": {
+    "epochs": 40,
+    "patience": 6
+  },
+  "train_seconds": 162.476203984,
+  "window_length": 21,
+  "n_train_windows": 38764,
+  "test": {
+    "n": 259,
+    "rmse": 29.141898331870635,
+    "mae": 20.07778937291915,
+    "bias": -9.546034459441785,
+    "nasa_score": 12289.304053852286,
+    "nasa_score_per_engine": 47.44905040097407,
+    "late_fraction": 0.416988416988417
+  },
+  "test_capped": {
+    "n": 259,
+    "rmse": 16.993215673197984,
+    "mae": 12.583580878710654,
+    "bias": -2.051825965233291,
+    "nasa_score": 1468.2337188819893,
+    "nasa_score_per_engine": 5.668856057459418,
+    "late_fraction": 0.416988416988417
+  },
+  "cv": null
+}

@@ -250,3 +250,28 @@ def grouped_kfold(units: Sequence[int], n_splits: int = 5) -> Iterator[tuple[np.
         train_units, val_units = unique[train_idx], unique[val_idx]
         assert_no_unit_overlap(train_units, val_units)
         yield np.sort(train_units), np.sort(val_units)
+
+
+def sample_truncations(
+    windows: WindowSet, n_per_unit: int = 5, seed: int = 0, include_last: bool = False
+) -> WindowSet:
+    """Draw random truncation points per engine, mirroring the test protocol.
+
+    Held-out training units are run to failure, so scoring every one of their
+    windows would weight the evaluation towards early life, where the answer is
+    unknowable, and would not resemble the published test set at all -- there,
+    each engine is cut at one random point. Sampling a few cut points per engine
+    keeps validation on the same footing as the test protocol.
+    """
+    rng = np.random.default_rng(seed)
+    keep: list[int] = []
+    for unit in np.unique(windows.units):
+        idx = np.flatnonzero(windows.units == unit)
+        take = min(n_per_unit, idx.size)
+        chosen = rng.choice(idx, size=take, replace=False)
+        if include_last:
+            chosen = np.unique(np.append(chosen, idx[-1]))
+        keep.extend(chosen.tolist())
+    mask = np.zeros(len(windows), dtype=bool)
+    mask[np.array(sorted(keep), dtype=int)] = True
+    return windows.select(mask)
