@@ -201,12 +201,18 @@ On the multi-condition subsets the engines whose degradation had not yet become 
 
 ![health](results/figures/health_index_FD004.png)
 
+### How early the detector fires
+
+The online CUSUM runs against each engine's own healthy baseline and sees no future data. The retrospective change point sees the whole trace and is the reference it is measured against — an online detector earns its place by firing earlier than that, which is what the last two columns show.
+
 | subset   | detected (train)   |   median onset, fraction of life |   median warning before failure [cycles] |   retrospective onset, fraction of life |
 |:---------|:-------------------|---------------------------------:|-----------------------------------------:|----------------------------------------:|
 | FD001    | 100/100            |                             0.45 |                                    109   |                                    0.76 |
 | FD002    | 260/260            |                             0.51 |                                    100   |                                    0.75 |
 | FD003    | 100/100            |                             0.52 |                                    114.5 |                                    0.79 |
 | FD004    | 249/249            |                             0.55 |                                    104   |                                    0.77 |
+
+It fires around 45%-55% of the way through life against the retrospective knee at 75%-79%, buying roughly a hundred cycles of warning. The cost of that earliness is false alarms, which on this data set cannot be measured — C-MAPSS publishes no fault initiation time, so there is no ground truth for onset. That is a real limitation of this metric and not a detail: on a real fleet the detector would be tuned against confirmed shop findings.
 
 ## 5. Fleet view
 
@@ -225,7 +231,7 @@ The cap is a hyperparameter, not a constant. Swept for the LightGBM model, the t
 | FD003    |                125 |        15.68 |                      110 |         362.3 |
 | FD004    |                150 |        24.34 |                      140 |        3691.4 |
 
-On FD002, FD004 the RMSE optimum sits at the edge of the swept range (100–150), so the sweep has not bracketed it — the honest reading is that those subsets want a looser cap than the inherited 125, not that 150 is the answer. RMSE and the NASA score also disagree, and the score is the one that knows a late prediction is the dangerous kind, so 125 is kept as the default: it is close to the score's preference and it is what the literature reports, which keeps the benchmark table comparable.
+On FD002 and FD004 the RMSE optimum sits at the edge of the swept range (100–150), so the sweep has not bracketed it — the honest reading is that those subsets want a looser cap than the inherited 125, not that 150 is the answer. RMSE and the NASA score also disagree, and the score is the one that knows a late prediction is the dangerous kind, so 125 is kept as the default: it is close to the score's preference and it is what the literature reports, which keeps the benchmark table comparable.
 
 ![caps](results/figures/rul_cap_sweep.png)
 

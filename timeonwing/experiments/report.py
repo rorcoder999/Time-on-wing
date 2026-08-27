@@ -612,7 +612,32 @@ def build_report(
                 ),
             }
         )
+    add("### How early the detector fires\n")
+    add(
+        "The online CUSUM runs against each engine's own healthy baseline and sees no future "
+        "data. The retrospective change point sees the whole trace and is the reference it is "
+        "measured against — an online detector earns its place by firing earlier than that, "
+        "which is what the last two columns show.\n"
+    )
     add(pd.DataFrame(lead_rows).to_markdown(index=False) + "\n")
+    detected_fractions = [
+        r["median onset, fraction of life"] for r in lead_rows if r["median onset, fraction of life"] == r["median onset, fraction of life"]
+    ]
+    retro_fractions = [
+        r["retrospective onset, fraction of life"]
+        for r in lead_rows
+        if r["retrospective onset, fraction of life"] == r["retrospective onset, fraction of life"]
+    ]
+    if detected_fractions and retro_fractions:
+        add(
+            f"It fires around {min(detected_fractions):.0%}-{max(detected_fractions):.0%} of the "
+            f"way through life against the retrospective knee at "
+            f"{min(retro_fractions):.0%}-{max(retro_fractions):.0%}, buying roughly a hundred "
+            "cycles of warning. The cost of that earliness is false alarms, which on this data "
+            "set cannot be measured — C-MAPSS publishes no fault initiation time, so there is no "
+            "ground truth for onset. That is a real limitation of this metric and not a detail: "
+            "on a real fleet the detector would be tuned against confirmed shop findings.\n"
+        )
 
     # -- fleet view --------------------------------------------------------
     add("## 5. Fleet view\n")
@@ -651,7 +676,7 @@ def build_report(
         )
         if at_edge:
             add(
-                f"On {', '.join(at_edge)} the RMSE optimum sits at the edge of the swept range "
+                f"On {' and '.join(at_edge)} the RMSE optimum sits at the edge of the swept range "
                 f"({swept[0]}–{swept[-1]}), so the sweep has not bracketed it — the honest reading "
                 "is that those subsets want a looser cap than the inherited 125, not that 150 is "
                 "the answer. RMSE and the NASA score also disagree, and the score is the one that "
