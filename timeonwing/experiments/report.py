@@ -366,6 +366,31 @@ def build_report(
     add(f"Run: `{config['run_name']}` · seed {config['seed']} · R_early = {config['rul_cap']} · "
         f"window {config['window']['length']} (padding `{config['window']['padding']}`)\n")
 
+    # One generated paragraph carrying the whole result, so the summary cannot
+    # drift from the tables below it.
+    hardest = "FD004" if "FD004" in subsets else subsets[-1]
+    lead_row = results[(results["subset"] == hardest) & (results["model"] == policy_model)]
+    gbm_row = results[(results["subset"] == hardest) & (results["model"] == "lightgbm")]
+    if not lead_row.empty and not gbm_row.empty:
+        lead = lead_row.iloc[0]
+        gbm = gbm_row.iloc[0]
+        gap_pct = (lead["test_rmse"] - gbm["test_rmse"]) / gbm["test_rmse"] * 100.0
+        speed = lead["train_seconds"] / max(gbm["train_seconds"], 1e-9)
+        best_subset = min(advantage, key=lambda k: advantage[k])
+        add(
+            f"> On {hardest} — six operating conditions, two fault modes — the `{policy_model}` "
+            f"reaches RMSE {lead['test_rmse']:.1f} and a NASA score of "
+            f"{lead['test_nasa_score']:,.0f} with its nominal 90% intervals covering "
+            f"{100 * lead['interval_empirical_coverage']:.0f}%. Under a {HEADLINE_RATIO:.0f}:1 "
+            f"failure-to-early-removal cost ratio the removal policy it drives comes in "
+            f"{_pct(advantage[hardest])} against a cost-optimal hard-time limit, and "
+            f"{_pct(advantage[best_subset])} on {best_subset}. It also sits "
+            f"{abs(gap_pct):.0f}% "
+            f"{'behind' if gap_pct > 0 else 'ahead of'} gradient boosting on RMSE while costing "
+            f"{speed:.0f}x the training time — which says more about this benchmark than about "
+            "either model.\n"
+        )
+
     # -- headline ----------------------------------------------------------
     add("## 1. Headline — the decision, not the regression\n")
     add(
