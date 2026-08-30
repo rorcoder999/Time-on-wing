@@ -58,6 +58,14 @@ make all                               # benchmark -> analysis -> RESULTS.md
 streamlit run timeonwing/dashboard/app.py
 ```
 
+**On Windows**, double-click [`start_dashboard.bat`](start_dashboard.bat) instead.
+It builds a virtual environment, installs what the dashboard needs, fetches the
+data set on first run, and opens the app. It deliberately skips PyTorch: the
+dashboard displays a completed run rather than training anything, so it needs
+neither the dependency nor the download. Add it with
+`.venv\Scripts\pip install -e ".[deep]"` if you also want to run the sequence
+models.
+
 `pyproject.toml` states the version ranges the code supports.
 [`requirements-lock.txt`](requirements-lock.txt) states the exact versions the
 committed results were produced with — pin to it before concluding that a

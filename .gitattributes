@@ -1,0 +1,10 @@
+# Batch files must keep CRLF endings; cmd.exe mis-parses LF-only labels.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Everything else is normalised to LF in the repository.
+* text=auto eol=lf
+
+# Binary artifacts committed with the results.
+*.png binary
+*.pdf binary
