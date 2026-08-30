@@ -1,10 +1,11 @@
-# Batch files must keep CRLF endings; cmd.exe mis-parses LF-only labels.
+# Later patterns win, so the general rule comes first and the overrides follow.
+* text=auto eol=lf
+
+# Batch files must keep CRLF endings; cmd.exe mis-parses LF-only labels, which
+# would break every goto target in start_dashboard.bat.
 *.bat text eol=crlf
 *.cmd text eol=crlf
 
-# Everything else is normalised to LF in the repository.
-* text=auto eol=lf
-
-# Binary artifacts committed with the results.
+# Binary artifacts committed alongside the results.
 *.png binary
 *.pdf binary
