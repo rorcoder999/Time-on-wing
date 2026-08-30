@@ -1,0 +1,20 @@
+# Versions this project's committed results were produced with.
+# Regenerate with:  python scripts/freeze_environment.py
+# Install with:     pip install -r requirements-lock.txt
+#
+# PyTorch is the CPU workload here; the pin below is the default PyPI wheel.
+# For a much smaller install use the CPU index:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+numpy==2.4.6
+pandas==3.0.5
+scikit-learn==1.9.0
+lightgbm==4.7.0
+matplotlib==3.11.1
+PyYAML==6.0.1
+ruptures==1.1.10
+tabulate==0.10.0
+pytest==9.1.1
+streamlit==1.62.0
+plotly==7.0.0
+torch==2.13.0

@@ -58,6 +58,15 @@ make all                               # benchmark -> analysis -> RESULTS.md
 streamlit run timeonwing/dashboard/app.py
 ```
 
+`pyproject.toml` states the version ranges the code supports.
+[`requirements-lock.txt`](requirements-lock.txt) states the exact versions the
+committed results were produced with — pin to it before concluding that a
+regenerated number has drifted:
+
+```bash
+pip install -r requirements-lock.txt   # then pip install -e . --no-deps
+```
+
 | fleet | engine |
 |---|---|
 | ![fleet](docs/screenshots/dashboard_fleet.png) | ![engine](docs/screenshots/dashboard_engine.png) |

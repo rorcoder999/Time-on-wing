@@ -1,10 +1,11 @@
 # TIME-ON-WING — everything the report depends on, in dependency order.
 PY ?= python
 
-.PHONY: all data test eda benchmark analysis trajectories caps report dashboard clean
+.PHONY: all data test eda benchmark analysis trajectories caps report dashboard freeze clean
 
 ## Full reproduction: raw data -> benchmark -> analysis -> RESULTS.md
-all: data benchmark trajectories analysis caps report
+## Rebuilds everything `make clean` removes, dev_plots included.
+all: data eda benchmark trajectories analysis caps report
 
 data:
 	$(PY) scripts/download_data.py
@@ -32,6 +33,10 @@ report:
 
 dashboard:
 	streamlit run timeonwing/dashboard/app.py
+
+## Re-pin requirements-lock.txt to the versions currently installed
+freeze:
+	$(PY) scripts/freeze_environment.py
 
 clean:
 	rm -rf results/runs results/analysis results/figures dev_plots
