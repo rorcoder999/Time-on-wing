@@ -3,7 +3,7 @@
   "model": "last_cycle_ridge",
   "registry_name": "last_cycle_ridge",
   "params": {},
-  "train_seconds": 0.03848884199987879,
+  "train_seconds": 0.04757846999996218,
   "window_length": 21,
   "n_train_windows": 38764,
   "test": {

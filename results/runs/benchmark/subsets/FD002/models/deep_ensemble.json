@@ -8,7 +8,7 @@
     "epochs": 40,
     "patience": 6
   },
-  "train_seconds": 355.38008575599997,
+  "train_seconds": 391.43940977599993,
   "window_length": 21,
   "n_train_windows": 38764,
   "test": {

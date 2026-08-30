@@ -6,7 +6,7 @@
     "epochs": 40,
     "patience": 6
   },
-  "train_seconds": 112.31064512900002,
+  "train_seconds": 150.2701330240002,
   "window_length": 30,
   "n_train_windows": 17086,
   "test": {

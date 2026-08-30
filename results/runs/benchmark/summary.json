@@ -4,251 +4,251 @@
     "model": "naive_mean",
     "rmse": 41.84802880381411,
     "nasa_score": 18507.37273240996,
-    "train_seconds": 0.00011732799998753762
+    "train_seconds": 0.00011287300000617506
   },
   {
     "subset": "FD001",
     "model": "last_cycle_ridge",
     "rmse": 21.780342874927474,
     "nasa_score": 1154.6689331870803,
-    "train_seconds": 0.019376335000060863
+    "train_seconds": 0.028597507000000633
   },
   {
     "subset": "FD001",
     "model": "lightgbm",
     "rmse": 14.100584450366268,
     "nasa_score": 351.07754577432286,
-    "train_seconds": 1.2379975389999345
+    "train_seconds": 2.1495726260000083
   },
   {
     "subset": "FD001",
     "model": "cnn",
     "rmse": 15.673163568248826,
     "nasa_score": 407.76508962571046,
-    "train_seconds": 14.21578519600007
+    "train_seconds": 23.710442234
   },
   {
     "subset": "FD001",
     "model": "lstm",
     "rmse": 14.645479530523321,
     "nasa_score": 337.9919063621397,
-    "train_seconds": 36.503018311000005
+    "train_seconds": 66.54361332600001
   },
   {
     "subset": "FD001",
     "model": "transformer",
     "rmse": 16.573429389522726,
     "nasa_score": 476.1517902999892,
-    "train_seconds": 70.30442355500008
+    "train_seconds": 96.277341745
   },
   {
     "subset": "FD001",
     "model": "lightgbm_quantile",
     "rmse": 14.100584450366268,
     "nasa_score": 351.07754577432286,
-    "train_seconds": 0.8382411160000629
+    "train_seconds": 1.3394606859999953
   },
   {
     "subset": "FD001",
     "model": "deep_ensemble",
     "rmse": 14.898980868008373,
     "nasa_score": 362.84137552288314,
-    "train_seconds": 142.68967973000008
+    "train_seconds": 224.41656912599996
   },
   {
     "subset": "FD001",
     "model": "mc_dropout",
     "rmse": 14.949752088694423,
     "nasa_score": 356.05315788153945,
-    "train_seconds": 26.590920954000012
+    "train_seconds": 45.14593137299994
   },
   {
     "subset": "FD002",
     "model": "naive_mean",
     "rmse": 53.8017503458011,
     "nasa_score": 129017.67717606181,
-    "train_seconds": 8.308599990414223e-05
+    "train_seconds": 0.0001428219999297653
   },
   {
     "subset": "FD002",
     "model": "last_cycle_ridge",
     "rmse": 31.263309942689215,
     "nasa_score": 16089.876964980023,
-    "train_seconds": 0.03848884199987879
+    "train_seconds": 0.04757846999996218
   },
   {
     "subset": "FD002",
     "model": "lightgbm",
     "rmse": 26.02538929185501,
     "nasa_score": 7583.329362794071,
-    "train_seconds": 2.9644791329999407
+    "train_seconds": 4.53756333900003
   },
   {
     "subset": "FD002",
     "model": "cnn",
     "rmse": 29.770036717065384,
     "nasa_score": 18304.525966125242,
-    "train_seconds": 16.478457800000115
+    "train_seconds": 25.630504476000056
   },
   {
     "subset": "FD002",
     "model": "lstm",
     "rmse": 27.96937714534152,
     "nasa_score": 12944.359500535747,
-    "train_seconds": 48.37038005299996
+    "train_seconds": 83.53227832200002
   },
   {
     "subset": "FD002",
     "model": "transformer",
     "rmse": 29.141898331870635,
     "nasa_score": 12289.304053852286,
-    "train_seconds": 162.476203984
+    "train_seconds": 208.28404858700003
   },
   {
     "subset": "FD002",
     "model": "lightgbm_quantile",
     "rmse": 26.02538929185501,
     "nasa_score": 7583.329362794071,
-    "train_seconds": 2.9439244699999563
+    "train_seconds": 3.7763461750000715
   },
   {
     "subset": "FD002",
     "model": "deep_ensemble",
     "rmse": 28.037032191243544,
     "nasa_score": 11942.570211405968,
-    "train_seconds": 355.38008575599997
+    "train_seconds": 391.43940977599993
   },
   {
     "subset": "FD002",
     "model": "mc_dropout",
     "rmse": 27.949739074087493,
     "nasa_score": 12404.122987904151,
-    "train_seconds": 55.58209013600026
+    "train_seconds": 65.72650284800011
   },
   {
     "subset": "FD003",
     "model": "naive_mean",
     "rmse": 43.33301650463737,
     "nasa_score": 35536.24202513303,
-    "train_seconds": 7.023900025160401e-05
+    "train_seconds": 7.466800002475793e-05
   },
   {
     "subset": "FD003",
     "model": "last_cycle_ridge",
     "rmse": 20.80382351115171,
     "nasa_score": 1087.067212920339,
-    "train_seconds": 0.021283136999954877
+    "train_seconds": 0.03606247099992288
   },
   {
     "subset": "FD003",
     "model": "lightgbm",
     "rmse": 15.889324511103077,
     "nasa_score": 412.9419091287856,
-    "train_seconds": 2.2018246480001835
+    "train_seconds": 2.850165140999934
   },
   {
     "subset": "FD003",
     "model": "cnn",
     "rmse": 17.1207559236722,
     "nasa_score": 767.6234021408247,
-    "train_seconds": 14.099445205999928
+    "train_seconds": 23.111317181000004
   },
   {
     "subset": "FD003",
     "model": "lstm",
     "rmse": 16.230466379812146,
     "nasa_score": 539.2027772120713,
-    "train_seconds": 61.427333377000195
+    "train_seconds": 101.92962367199993
   },
   {
     "subset": "FD003",
     "model": "transformer",
     "rmse": 18.125526711417226,
     "nasa_score": 854.0223213806906,
-    "train_seconds": 112.31064512900002
+    "train_seconds": 150.2701330240002
   },
   {
     "subset": "FD003",
     "model": "lightgbm_quantile",
     "rmse": 15.889324511103077,
     "nasa_score": 412.9419091287856,
-    "train_seconds": 2.0238635050000084
+    "train_seconds": 2.7536765800000467
   },
   {
     "subset": "FD003",
     "model": "deep_ensemble",
     "rmse": 14.528710126114797,
     "nasa_score": 327.1650653594142,
-    "train_seconds": 295.82793471900004
+    "train_seconds": 500.10416398200005
   },
   {
     "subset": "FD003",
     "model": "mc_dropout",
     "rmse": 16.1875711081741,
     "nasa_score": 527.3399628774355,
-    "train_seconds": 60.449640014000124
+    "train_seconds": 106.21536563200016
   },
   {
     "subset": "FD004",
     "model": "naive_mean",
     "rmse": 54.629406587283924,
     "nasa_score": 153572.5440409417,
-    "train_seconds": 9.234700019078446e-05
+    "train_seconds": 9.865499987427029e-05
   },
   {
     "subset": "FD004",
     "model": "last_cycle_ridge",
     "rmse": 32.956632696208814,
     "nasa_score": 9698.397200999949,
-    "train_seconds": 0.04674491899959321
+    "train_seconds": 0.06832261599993217
   },
   {
     "subset": "FD004",
     "model": "lightgbm",
     "rmse": 27.29810552553432,
     "nasa_score": 5039.235451867189,
-    "train_seconds": 2.6580043369999657
+    "train_seconds": 3.895702163000351
   },
   {
     "subset": "FD004",
     "model": "cnn",
     "rmse": 29.4724858916128,
     "nasa_score": 7150.990212202825,
-    "train_seconds": 19.562266077999993
+    "train_seconds": 33.918502938000074
   },
   {
     "subset": "FD004",
     "model": "lstm",
     "rmse": 27.596017545725225,
     "nasa_score": 5158.059113455249,
-    "train_seconds": 52.856371558999854
+    "train_seconds": 121.49742899800003
   },
   {
     "subset": "FD004",
     "model": "transformer",
     "rmse": 28.96771596789117,
     "nasa_score": 6241.445082472792,
-    "train_seconds": 161.79660611200006
+    "train_seconds": 225.83991569
   },
   {
     "subset": "FD004",
     "model": "lightgbm_quantile",
     "rmse": 27.29810552553432,
     "nasa_score": 5039.235451867189,
-    "train_seconds": 3.0631313060002867
+    "train_seconds": 4.360583072999816
   },
   {
     "subset": "FD004",
     "model": "deep_ensemble",
     "rmse": 27.847748074999814,
     "nasa_score": 5162.160374699708,
-    "train_seconds": 626.312758868
+    "train_seconds": 684.1716335460001
   },
   {
     "subset": "FD004",
     "model": "mc_dropout",
     "rmse": 27.625296747538826,
     "nasa_score": 5121.117516881952,
-    "train_seconds": 76.87079929099991
+    "train_seconds": 108.26721844799977
   }
 ]

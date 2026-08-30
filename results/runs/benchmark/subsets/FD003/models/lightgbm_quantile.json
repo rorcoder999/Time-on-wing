@@ -3,7 +3,7 @@
   "model": "lightgbm_quantile",
   "registry_name": "lightgbm",
   "params": {},
-  "train_seconds": 2.0238635050000084,
+  "train_seconds": 2.7536765800000467,
   "window_length": 30,
   "n_train_windows": 17086,
   "test": {

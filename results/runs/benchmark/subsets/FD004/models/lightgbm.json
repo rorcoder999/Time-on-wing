@@ -3,7 +3,7 @@
   "model": "lightgbm",
   "registry_name": "lightgbm",
   "params": {},
-  "train_seconds": 2.6580043369999657,
+  "train_seconds": 3.895702163000351,
   "window_length": 19,
   "n_train_windows": 44701,
   "test": {

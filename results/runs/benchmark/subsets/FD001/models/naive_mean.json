@@ -3,7 +3,7 @@
   "model": "naive_mean",
   "registry_name": "naive_mean",
   "params": {},
-  "train_seconds": 0.00011732799998753762,
+  "train_seconds": 0.00011287300000617506,
   "window_length": 30,
   "n_train_windows": 14127,
   "test": {

@@ -4,7 +4,7 @@
   "n_test_units": 259,
   "n_conditions_documented": 6,
   "n_conditions_recovered": 6,
-  "condition_separation_ratio": 1329.0378071797616,
+  "condition_separation_ratio": 1329.0378071797693,
   "fault_modes": [
     "HPC degradation"
   ],
