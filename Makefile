@@ -1,7 +1,7 @@
 # TIME-ON-WING — everything the report depends on, in dependency order.
 PY ?= python
 
-.PHONY: all data test eda benchmark analysis trajectories caps report dashboard freeze clean
+.PHONY: all data test eda benchmark analysis trajectories caps report dashboard freeze verify clean
 
 ## Full reproduction: raw data -> benchmark -> analysis -> RESULTS.md
 ## Rebuilds everything `make clean` removes, dev_plots included.
@@ -37,6 +37,12 @@ dashboard:
 ## Re-pin requirements-lock.txt to the versions currently installed
 freeze:
 	$(PY) scripts/freeze_environment.py
+
+## Re-run the benchmark into a second directory and diff every metric
+verify:
+	$(PY) -m timeonwing.experiments.run --config experiments/configs/benchmark.yaml \
+		--run-name benchmark_verify
+	$(PY) scripts/check_reproducibility.py results/runs/benchmark results/runs/benchmark_verify
 
 clean:
 	rm -rf results/runs results/analysis results/figures dev_plots

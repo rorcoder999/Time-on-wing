@@ -92,7 +92,14 @@ make benchmark     # python -m timeonwing.experiments.run --config experiments/c
 make analysis      # error structure, onset, calibration, policy sweep
 make caps          # R_early sensitivity sweep
 make report        # regenerate RESULTS.md and its figures
+make verify        # re-run the benchmark and diff every metric against the committed one
 ```
+
+`make verify` exists because "fixed seeds" is a claim worth checking rather than
+asserting. It re-runs the whole benchmark into a second directory and compares
+every number in every model artifact, ignoring wall-clock timings, which are not
+part of a result. On the pinned environment a full clean rebuild reproduces the
+committed metrics exactly — training time is the only field that moves.
 
 ---
 
